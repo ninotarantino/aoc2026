@@ -1,0 +1,51 @@
+---
+BasedOnStyle: LLVM
+Language: Cpp
+AccessModifierOffset: -4
+AlignAfterOpenBracket: BlockIndent
+AlignArrayOfStructures: Right
+AlignOperands: DontAlign
+AlignTrailingComments:
+    Kind: Never
+    OverEmptyLines:  0
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AlwaysBreakBeforeMultilineStrings: true
+BinPackArguments: false
+BinPackParameters: false
+BraceWrapping:
+    AfterFunction: true
+    SplitEmptyFunction: false
+    SplitEmptyRecord: false
+    SplitEmptyNamespace: false
+BreakAfterAttributes: Never
+BreakBeforeTernaryOperators: false
+BreakTemplateDeclarations: Yes
+ColumnLimit: 100
+IncludeBlocks: Regroup
+IncludeIsMainRegex: '(_test)?$'
+IndentCaseLabels: true
+IndentWidth: 4
+InsertBraces: true
+KeepEmptyLines:
+    AtEndOfFile: false
+    AtStartOfBlock: false
+    AtStartOfFile: false
+LineEnding: LF
+PackConstructorInitializers: CurrentLine
+PointerAlignment: Left
+PenaltyBreakAssignment: 10
+PenaltyBreakBeforeFirstCallParameter: 5
+PenaltyBreakComment: 40
+PenaltyBreakFirstLessLess: 100
+PenaltyBreakOpenParenthesis: 5
+PenaltyBreakScopeResolution: 100
+PenaltyBreakString: 10
+PenaltyBreakTemplateDeclaration: 5
+PenaltyExcessCharacter: 10
+PenaltyIndentedWhitespace: 0
+PenaltyReturnTypeOnItsOwnLine: 300
+QualifierAlignment: Left
+SpaceBeforeCpp11BracedList: true
+Standard: Latest
+...
