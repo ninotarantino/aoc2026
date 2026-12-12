@@ -3,7 +3,6 @@
 #include <charconv>
 #include <filesystem>
 #include <fstream>
-#include <iostream>
 #include <numeric>
 #include <ranges>
 #include <unordered_map>
@@ -12,7 +11,12 @@
 namespace {
 
 /**
- * Read puzzle input contents
+ * Directory containing this source file, used as the base path for input files.
+ */
+const auto input_path = std::filesystem::path(__FILE__).parent_path();
+
+/**
+ * Read puzzle input contents and sort by ID frequency
  * @param[in] filepath File path to read
  * @return Apparatus IDs
  */
@@ -27,20 +31,11 @@ std::vector<unsigned long> read_ids(const std::filesystem::path& filepath) {
             ids.push_back(id);
         }
     }
-    return ids;
-}
 
-/**
- * Solve part 1
- * @param[in,out] ids All IDs
- */
-unsigned long solve_part1(std::vector<unsigned long>& ids) {
-    // Count element frequencies.
     std::unordered_map<unsigned long, unsigned long> id_frequencies;
     for (const auto id : ids) {
         id_frequencies[id]++;
     }
-
     std::ranges::sort(ids, [&id_frequencies](const unsigned long lhs, const unsigned long rhs) {
         if (id_frequencies[lhs] == id_frequencies[rhs]) {
             return lhs < rhs;
@@ -49,6 +44,15 @@ unsigned long solve_part1(std::vector<unsigned long>& ids) {
     });
     const auto [new_end, old_end] = std::ranges::unique(ids);
     ids.erase(new_end, old_end);
+
+    return ids;
+}
+
+/**
+ * Solve part 1
+ * @param[in] ids IDs sorted from most to least common
+ */
+unsigned long solve_part1(const std::vector<unsigned long>& ids) {
     const auto top3_common = ids | std::views::take(3);
     return std::accumulate(
         top3_common.begin(), top3_common.end(), 1UL, std::multiplies<unsigned long> {}
@@ -56,21 +60,45 @@ unsigned long solve_part1(std::vector<unsigned long>& ids) {
 }
 
 /**
- * Solve part 1
+ * Solve part 2
+ * @param[in] ids IDs sorted from most to least common
+ */
+unsigned long solve_part2(const std::vector<unsigned long>& ids) {
+    const auto top3_common = ids | std::views::reverse | std::views::take(3);
+    return std::accumulate(
+        top3_common.begin(), top3_common.end(), 1UL, std::multiplies<unsigned long> {}
+    );
+}
+
+/**
+ * Solve the example and real part 1 problem
  */
 void part1() {
-    const auto example_input = std::filesystem::path(__FILE__).parent_path() / "example_input.txt";
-    auto example_ids = read_ids(example_input);
+    const auto example_input = input_path / "example_input.txt";
+    const auto example_ids = read_ids(example_input);
     assert(solve_part1(example_ids) == 186276);
 
-    const auto real_input = std::filesystem::path(__FILE__).parent_path() / "input.txt";
-    auto real_ids = read_ids(real_input);
-    const auto solution = solve_part1(real_ids);
-    assert(solution == 59343240);
+    const auto real_input = input_path / "input.txt";
+    const auto real_ids = read_ids(real_input);
+    assert(solve_part1(real_ids) == 59343240);
+}
+
+/**
+ * Solve the example and real part 2 problem
+ */
+void part2() {
+    const auto example_input = input_path / "example_input.txt";
+    const auto example_ids = read_ids(example_input);
+    assert(solve_part2(example_ids) == 193050);
+
+    const auto real_input = input_path / "input.txt";
+    const auto real_ids = read_ids(real_input);
+    assert(solve_part2(real_ids) == 305154080);
 }
 
 } // namespace
 
 int main() {
     part1();
+    part2();
 }
