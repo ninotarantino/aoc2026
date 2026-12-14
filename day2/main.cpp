@@ -30,12 +30,12 @@ std::vector<RobotPosition> read_instructions(const std::filesystem::path& filepa
     std::string line;
     std::vector<RobotPosition> instructions;
     static const std::unordered_map<char, RobotPosition> position_map {
-        {'r', RobotPosition::R},
-        {'o', RobotPosition::O},
-        {'y', RobotPosition::Y},
-        {'g', RobotPosition::G},
-        {'b', RobotPosition::B},
-        {'v', RobotPosition::V},
+        {'r', R},
+        {'o', O},
+        {'y', Y},
+        {'g', G},
+        {'b', B},
+        {'v', V},
     };
     while (std::getline(file, line)) {
         std::ranges::transform(line, std::back_inserter(instructions), [&](const char c) {
@@ -51,16 +51,14 @@ std::vector<RobotPosition> read_instructions(const std::filesystem::path& filepa
  * @return
  */
 unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& instructions) {
-    RobotPosition position = RobotPosition::R;
+    RobotPosition position = R;
     unsigned long total_distance = 0;
     for (const auto instruction : instructions) {
         int delta;
         if (instruction > position) {
             delta = instruction - position;
-        } else if (instruction < position) {
-            delta = RobotPosition::NumPositions + (instruction - position);
         } else {
-            delta = RobotPosition::NumPositions;
+            delta = NumPositions + (instruction - position);
         }
         position = instruction;
         total_distance += delta;
@@ -86,7 +84,7 @@ unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& inst
  */
 void maximize_travel_distance(std::vector<RobotPosition>& instructions) {
     std::ranges::sort(instructions, std::greater {});
-    std::ranges::rotate(instructions, std::ranges::find(instructions, RobotPosition::R));
+    std::ranges::rotate(instructions, std::ranges::find(instructions, R));
 }
 
 /**
