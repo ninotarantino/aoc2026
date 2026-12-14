@@ -3,7 +3,6 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
-#include <iostream>
 #include <numeric>
 #include <ranges>
 #include <unordered_map>
@@ -46,6 +45,11 @@ std::vector<RobotPosition> read_instructions(const std::filesystem::path& filepa
     return instructions;
 }
 
+/**
+ * Calculate the total distance the robot travels
+ * @param[in] instructions Robot instructions
+ * @return
+ */
 unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& instructions) {
     RobotPosition position = RobotPosition::R;
     unsigned long total_distance = 0;
@@ -65,6 +69,27 @@ unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& inst
 }
 
 /**
+ * Edit the robot's instructions to maximize the distance it will travel
+ *
+ * Optimal travel path:
+ *      R -> R (6). After all R instructions placed at front of vector:
+ *          R -> V (5)
+ *      V -> V (6) for remaining V
+ *          V -> B (5)
+ *      etc. until we reach G. Then place all G at the end.
+ *
+ *  So the final vector should look like:
+ *      RVBGYO
+ *  which is just the original sequence of positions reversed, but with all Rs at the beginning.
+ *
+ * @param[in,out] instructions
+ */
+void maximize_travel_distance(std::vector<RobotPosition>& instructions) {
+    std::ranges::sort(instructions, std::greater {});
+    std::ranges::rotate(instructions, std::ranges::find(instructions, RobotPosition::R));
+}
+
+/**
  * Solve part 1
  */
 void part1() {
@@ -77,8 +102,25 @@ void part1() {
     assert(calculate_distance_traveled(instructions) == 3914);
 }
 
+/**
+ * Solve part 2
+ */
+void part2() {
+    std::vector<RobotPosition> example_instructions {
+        G, R, O, O, V, Y, Y, O, Y, O // Expected distance: 55
+    };
+    maximize_travel_distance(example_instructions);
+    assert(calculate_distance_traveled(example_instructions) == 55);
+
+    const auto input = input_path / "input.txt";
+    auto instructions = read_instructions(input);
+    maximize_travel_distance(instructions);
+    assert(calculate_distance_traveled(instructions) == 6451);
+}
+
 } // namespace
 
 int main() {
     part1();
+    part2();
 }
