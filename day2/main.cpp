@@ -3,8 +3,9 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
-#include <numeric>
-#include <ranges>
+#include <functional>
+#include <iterator>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -50,7 +51,7 @@ std::vector<RobotPosition> read_instructions(const std::filesystem::path& filepa
  * @param[in] instructions Robot instructions
  * @return
  */
-unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& instructions) {
+constexpr unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& instructions) {
     RobotPosition position = R;
     unsigned long total_distance = 0;
     for (const auto instruction : instructions) {
@@ -82,7 +83,7 @@ unsigned long calculate_distance_traveled(const std::vector<RobotPosition>& inst
  *
  * @param[in,out] instructions
  */
-void maximize_travel_distance(std::vector<RobotPosition>& instructions) {
+constexpr void maximize_travel_distance(std::vector<RobotPosition>& instructions) {
     std::ranges::sort(instructions, std::greater {});
     std::ranges::rotate(instructions, std::ranges::find(instructions, R));
 }
@@ -105,7 +106,16 @@ void part1() {
  */
 void part2() {
     std::vector<RobotPosition> example_instructions {
-        G, R, O, O, V, Y, Y, O, Y, O // Expected distance: 55
+        G,
+        R,
+        O,
+        O,
+        V,
+        Y,
+        Y,
+        O,
+        Y,
+        O, // Expected distance: 55
     };
     maximize_travel_distance(example_instructions);
     assert(calculate_distance_traveled(example_instructions) == 55);
