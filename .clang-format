@@ -27,6 +27,7 @@ IncludeIsMainRegex: '(_test)?$'
 IndentCaseLabels: true
 IndentWidth: 4
 InsertBraces: true
+InsertNewlineAtEOF: true
 KeepEmptyLines:
     AtEndOfFile: false
     AtStartOfBlock: false
